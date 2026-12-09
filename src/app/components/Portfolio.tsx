@@ -71,8 +71,8 @@ const projects = [
     type: "Columnar storage engine",
     href: "https://github.com/bhinu/minicol",
     description:
-      "Built a C++17 storage engine with adaptive compression, min/max zone maps, and batch execution. Dictionary string equality ran 19.7× faster than a naive row store on 1M synthetic rows.",
-    note: "Educational prototype. Benchmark results depend on workload and machine.",
+      "Used AI assistance to build a C++17 storage engine with adaptive encoding and batched scans. On 1M synthetic rows with a warm cache, string-equality scans ran 19.7× faster than on a naive binary row store.",
+    note: "On a sorted-range workload, zone maps skipped 15 of 16 row groups and reduced requested column bytes by 93%.",
     tools: ["C++17", "Storage systems", "ASan / UBSan"],
     preview: "storage",
   },
@@ -81,9 +81,9 @@ const projects = [
     type: "On-device AI video editor",
     href: "https://github.com/bhinu/Videre",
     description:
-      "Won the Qualcomm track at MadData 2026. Built the React/Electron front end and connected it to Whisper and SigLIP2 running locally on a Snapdragon NPU.",
-    note: "Built in 36 hours. All AI inference runs on-device.",
-    tools: ["TypeScript", "React", "Electron", "ONNX Runtime"],
+      "Placed third in the Qualcomm track at MadData 2026 with an offline video editor. Whisper handled word-level transcription and SigLIP2 powered semantic search on a Snapdragon NPU.",
+    note: "Built in 36 hours. Both models run on-device via ONNX Runtime QNN.",
+    tools: ["Snapdragon NPU", "ONNX Runtime QNN", "Whisper", "SigLIP2"],
     preview: "videre",
   },
   {
@@ -91,8 +91,8 @@ const projects = [
     type: "Browser automation agent",
     href: "https://github.com/bhinu/MuscleMemory",
     description:
-      "Built a browser agent that records human corrections and checks page landmarks before replaying them. Reduced manual interventions by 40% over 30 simulated days of site changes.",
-    note: "Irreversible actions are excluded from automatic retries.",
+      "Co-built a browser agent that records human corrections and checks page landmarks before replaying them. It needed 40% fewer manual interventions over 30 simulated days of site changes.",
+    note: "Retry guards prevented duplicate orders across 10 test runs.",
     tools: ["Python", "Playwright", "FastAPI", "SQLite"],
     preview: "memory",
   },
@@ -367,7 +367,7 @@ export default function Portfolio() {
               >
                 <span>
                   WhismurAI
-                  <small>Real-time speech translation · 20+ languages</small>
+                  <small>Streaming speech translation</small>
                 </span>
                 <ArrowUpRight size={16} />
               </a>
