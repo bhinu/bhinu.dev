@@ -6,14 +6,15 @@ import { ArrowUpRight, Github, Linkedin, Mail, FileText } from "lucide-react";
 const experience = [
   {
     company: "Holos",
-    role: "Software Engineer · Industry Capstone",
-    date: "Sep 2026 — Present",
+    role: "Software Engineering Intern",
+    date: "Sep — Dec 2026",
     location: "Madison, WI",
     details: [
-      "Building a Python ingest and labeling pipeline for Apple Vision Pro captures, with CI in Azure DevOps.",
-      "Developing action segmentation and grasp classification over 52-point bimanual hand captures: reach, grasp, insert, fasten, release.",
+      "Built a shared Python loader and versioned schema for 4,166 hand-tracking records from Apple Vision Pro captures.",
+      "Integrated Gemini video analysis into a React review tool with frame-level timeline edits and review sessions that survive reloads.",
+      "Separated export generation from browser downloads so JSON, CSV, and HDF5 packages could be generated independently.",
     ],
-    tools: "Python / Azure DevOps / Computer vision",
+    tools: "Python / TypeScript / React / Node.js / Gemini / IndexedDB",
   },
   {
     company: "QubitSolve",
@@ -21,9 +22,9 @@ const experience = [
     date: "Jun — Aug 2026",
     location: "Morgantown, WV · NSF-funded",
     details: [
-      "Shipped a Python feasibility engine and a FastAPI cost-estimation service spanning AWS EC2 and five quantum backends.",
-      "Replaced an ineffective stability check with interval intersection. Derived circuit gate counts analytically to stay within a 500 ms latency budget.",
-      "Built budget caps and memory-aware instance routing; presented the engine’s design and results to the CEO and board.",
+      "Built a FastAPI cost estimator for AWS EC2 and five quantum backends that cut quote time from minutes to seconds.",
+      "Replaced a spreadsheet workflow that took over two hours with a simulation settings recommender that checks stability and runs in under five seconds.",
+      "Fixed IBM quotes stuck at zero by correcting the shot multiplier and deriving circuit gate counts within a 500 ms quote budget.",
     ],
     tools: "Python / FastAPI / AWS / Qiskit",
   },
@@ -31,13 +32,13 @@ const experience = [
     company: "Methix",
     role: "Software Engineering Intern",
     date: "May — Aug 2025",
-    location: "New York, NY · Microsoft-backed",
+    location: "New York, NY · Microsoft for Startups",
     details: [
-      "Reduced p95 API latency 30% for 5,000+ weekly users with Redis caching across Flask services on Azure.",
-      "Cut PostgreSQL query latency from 250 ms to 120 ms and deployment time by 80% for a four-engineer backend team.",
-      "Secured 45+ endpoints with JWT, role-based access, and per-tier rate limits.",
+      "Built a LangGraph assistant for independent musicians with hybrid BM25 and FAISS retrieval. Load-tested rate limits with 5,000+ simulated queries per day.",
+      "Cut p95 API latency by 30% with Redis caching and PostgreSQL query latency from 250 ms to 120 ms with composite indexes and materialized views.",
+      "Deployed Dockerized FastAPI services on Azure Container Apps with autoscaling and rolling deployments.",
     ],
-    tools: "Flask / Redis / PostgreSQL / Azure",
+    tools: "LangGraph / FAISS / FastAPI / Redis / PostgreSQL / Azure",
   },
   {
     company: "GLUE Lab",
@@ -45,19 +46,18 @@ const experience = [
     date: "Jan — May 2025",
     location: "Prof. Holly Gibbs",
     details: [
-      "Cut pipeline runtime 86% by distributing tile-level PyTorch inference with Dask over 10 TB+ of Brazilian satellite imagery.",
-      "Improved cattle-confinement classification accuracy 20% against expert-labeled ground truth by fine-tuning YOLOv8 and CSRNet.",
+      "Cut inference time by 86% by distributing tile-level PyTorch inference with Dask on a 10 TB+ satellite imagery dataset of the Brazilian Amazon.",
+      "Benchmarked YOLO against CSRNet on labeled imagery and mapped cattle density across 300 confinements using GeoPandas and QGIS.",
     ],
-    tools: "PyTorch / Dask / GeoPandas / YOLOv8",
+    tools: "PyTorch / Dask / GeoPandas / QGIS / YOLO / CSRNet",
   },
   {
-    company: "Diyar United",
-    role: "Data Engineering Intern",
+    company: "Diyar United Company",
+    role: "Software Engineering Intern",
     date: "Jun — Aug 2024",
     location: "Kuwait City, Kuwait",
     details: [
-      "Automated Python/SQL ETL pipelines processing 500K+ records per day: 3× throughput and 15+ hours of manual work saved weekly.",
-      "Designed the backing star-schema warehouse and Power BI dashboards serving 10K+ clients.",
+      "Automated four Python and SQL ETL pipelines for a star-schema warehouse, processing 500K+ records a day and saving 15+ hours of manual work per week.",
     ],
     tools: "Python / SQL / Data modeling / Power BI",
   },
@@ -236,11 +236,11 @@ export default function Portfolio() {
               learning systems.
             </p>
             <p>
-              Currently, I’m working with <strong>Holos</strong> through an
-              industry capstone, building a pipeline that turns Apple Vision Pro
-              hand captures into robot training data. Previously, I built
-              quantum simulation tooling at <strong>QubitSolve</strong> and
-              production backend services at <strong>Methix</strong>.
+              At <strong>Holos</strong>, I built tools to review Apple Vision
+              Pro captures for robot training datasets. I also built cost and
+              feasibility tools for quantum simulations at{" "}
+              <strong>QubitSolve</strong> and worked on retrieval and backend
+              services for an AI assistant at <strong>Methix</strong>.
             </p>
             <p>
               My projects include a C++ columnar storage engine, an offline AI
@@ -259,12 +259,7 @@ export default function Portfolio() {
                 <article key={item.company} className="experience-row">
                   <div className="entry-date">{item.date}</div>
                   <div className="entry-body">
-                    <h3>
-                      {item.company}
-                      {item.company === "Holos" && (
-                        <span className="current-label">Current</span>
-                      )}
-                    </h3>
+                    <h3>{item.company}</h3>
                     <p className="entry-role">{item.role}</p>
                     <p className="entry-location">{item.location}</p>
                     <ul>

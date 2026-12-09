@@ -295,15 +295,6 @@ h2 {
   gap: 12px;
   letter-spacing: -0.01em;
 }
-.current-label {
-  border: 1px solid var(--badge-line);
-  padding: 1px 6px;
-  border-radius: 4px;
-  color: var(--tag-text);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
 .entry-role {
   font-size: 14px;
   color: var(--heading-secondary);
@@ -953,11 +944,6 @@ h2 {
 .social-links a:hover {
   background: var(--tag-bg);
   color: var(--accent);
-}
-.current-label {
-  background: var(--tag-bg);
-  border-color: var(--badge-line);
-  color: var(--tag-text);
 }
 .theme-toggle {
   border-color: var(--badge-line);
